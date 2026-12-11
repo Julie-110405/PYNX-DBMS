@@ -1,0 +1,52 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5BC709BD-7A83-4F58-BDC4-E341B67A2BCD}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Pynx</RootNamespace>
+    <AssemblyName>Pynx</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <OutputPath>bin\Release\</OutputPath>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="RequestEditor.resx">
+      <DependentUpon>RequestEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Compile Include="Program.cs" />
+    <Compile Include="MockStore.cs" />
+    <Compile Include="Database.cs" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <Compile Include="MockData.cs" />
+    <Compile Include="MockActions.cs" />
+    <Compile Include="Editor.cs" />
+    <Compile Include="MainForm.cs" />
+    <Compile Include="WebsitePages.cs" />
+    <Compile Include="Dashboard.cs" />
+    <EmbeddedResource Include="Assets\PynxLogo.png">
+      <LogicalName>Pynx.BrandLogo.png</LogicalName>
+    </EmbeddedResource>
+    <Compile Include="RequestEditor.cs" />
+    <Compile Include="WorkflowActions.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
